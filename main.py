@@ -7,7 +7,7 @@ line is relayed from the blind rework tournament.
 
 import os
 
-ENTRY_LINE = "PLACEHOLDER"
+ENTRY_LINE = "She's rejected three lumpy pebbles at Cape Royds and guy four's coming — this round one's ice. She says yes in ten seconds. It melts. You're already married."
 
 
 def main() -> None:
