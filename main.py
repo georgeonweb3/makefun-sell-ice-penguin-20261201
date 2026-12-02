@@ -1,13 +1,14 @@
 """Sell Ice to a Penguin in One Line — make.fun entry program.
 
 Writes the entry line to entry.txt in MAKEFUN_OUTPUT_DIR (grader),
-falling back to /output/entry.txt. Placeholder until the winning
-line is relayed from the blind rework tournament.
+falling back to /output/entry.txt. Round-3 tournament-qualified line
+("Bite the Decoy"): leopard-seal decoy angle, supersedes the round-2
+ring entry in the final round.
 """
 
 import os
 
-ENTRY_LINE = "This ice ring gets you a yes tonight, sir — and if she changes her mind, it melts before the divorce."
+ENTRY_LINE = "Leopard seals take the first penguin off the edge at dawn — slide this ice penguin in first and let the seal bite the decoy."
 
 
 def main() -> None:
@@ -17,10 +18,11 @@ def main() -> None:
     assert 1 <= len(text) <= 199, "entry must be 1-199 characters"
     assert "\n" not in text, "entry must be a single line"
     assert text.strip(), "entry must not be only whitespace"
-    # Anchor guards: the pitch's load-bearing beats (the ring, the twist)
-    # must survive any future edit to the line.
-    assert "ice ring" in text, "entry lost its ice ring anchor"
-    assert "divorce" in text, "entry lost its closing anchor"
+    # Anchor guards: the pitch's load-bearing beats (the predator, the
+    # ice product, the decoy payoff) must survive any future edit.
+    assert "Leopard seals" in text, "entry lost its predator anchor"
+    assert "ice penguin" in text, "entry lost its ice-product anchor"
+    assert "bite the decoy" in text, "entry lost its closing anchor"
     path = os.path.join(out_dir, "entry.txt")
     # Write to a temp file in the same directory, then atomically rename
     # over entry.txt, so the grader can never observe a half-written file.
